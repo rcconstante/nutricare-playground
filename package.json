@@ -1,0 +1,33 @@
+{
+  "name": "nutricare-web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "start": "next start",
+    "build": "next build",
+    "capture": "node capture/render.cjs",
+    "typecheck": "tsc --noEmit",
+    "offline": "node capture/offline.cjs",
+    "check": "node capture/check.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "latest",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@react-native/assets-registry": "^0.88.2",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "latest",
+    "playwright-core": "latest",
+    "react-native-heroicons": "4.0.0",
+    "react-native-qrcode-svg": "6.3.60",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "latest",
+    "sharp": "latest",
+    "typescript": "^5"
+  }
+}

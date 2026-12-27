@@ -1,0 +1,474 @@
+[
+  {
+    "role": "Account",
+    "title": "Getting started",
+    "screens": [
+      {
+        "id": "welcome",
+        "title": "Welcome",
+        "pages": 1
+      },
+      {
+        "id": "login",
+        "title": "Sign in",
+        "pages": 1
+      },
+      {
+        "id": "register",
+        "title": "Create account",
+        "pages": 2
+      },
+      {
+        "id": "email",
+        "title": "Email verification",
+        "pages": 1
+      },
+      {
+        "id": "consent",
+        "title": "Privacy consent",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "Account",
+    "title": "Access & policies",
+    "screens": [
+      {
+        "id": "staff-login",
+        "title": "Staff sign-in",
+        "pages": 1
+      },
+      {
+        "id": "donor-login",
+        "title": "Donor sign-in",
+        "pages": 1
+      },
+      {
+        "id": "invalid-login",
+        "title": "Sign-in errors",
+        "pages": 1
+      },
+      {
+        "id": "invalid-registration",
+        "title": "Required fields",
+        "pages": 2
+      },
+      {
+        "id": "recover",
+        "title": "Reset password",
+        "pages": 1
+      },
+      {
+        "id": "privacy",
+        "title": "Privacy policy",
+        "pages": 5
+      },
+      {
+        "id": "terms",
+        "title": "Terms & conditions",
+        "pages": 4
+      }
+    ]
+  },
+  {
+    "role": "Registered donor",
+    "title": "Home & requests",
+    "screens": [
+      {
+        "id": "home",
+        "title": "Donor home",
+        "pages": 2
+      },
+      {
+        "id": "donor-alerts",
+        "title": "Notifications",
+        "pages": 1
+      },
+      {
+        "id": "no-requests",
+        "title": "No requests",
+        "pages": 1
+      },
+      {
+        "id": "needs",
+        "title": "Open requests",
+        "pages": 2
+      },
+      {
+        "id": "quantity",
+        "title": "Pledge supplies",
+        "pages": 1
+      },
+      {
+        "id": "over-limit",
+        "title": "Quantity limit",
+        "pages": 1
+      },
+      {
+        "id": "review",
+        "title": "Review pledge",
+        "pages": 1
+      },
+      {
+        "id": "pledged",
+        "title": "Pledge recorded",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "Registered donor",
+    "title": "Monetary donations",
+    "screens": [
+      {
+        "id": "amount",
+        "title": "Donation amount",
+        "pages": 1
+      },
+      {
+        "id": "pay",
+        "title": "Payment method",
+        "pages": 1
+      },
+      {
+        "id": "wallet-missing",
+        "title": "Account unavailable",
+        "pages": 1
+      },
+      {
+        "id": "gcash",
+        "title": "GCash reference",
+        "pages": 1
+      },
+      {
+        "id": "maya",
+        "title": "Maya reference",
+        "pages": 1
+      },
+      {
+        "id": "bank",
+        "title": "Bank transfer",
+        "pages": 1
+      },
+      {
+        "id": "proof",
+        "title": "Attach screenshot",
+        "pages": 1
+      },
+      {
+        "id": "saved",
+        "title": "Submission saved",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "Registered donor",
+    "title": "History & messages",
+    "screens": [
+      {
+        "id": "empty",
+        "title": "First donation",
+        "pages": 1
+      },
+      {
+        "id": "history",
+        "title": "Donation history",
+        "pages": 2
+      },
+      {
+        "id": "receipt",
+        "title": "View payment proof",
+        "pages": 1
+      },
+      {
+        "id": "followup",
+        "title": "Needs review",
+        "pages": 1
+      },
+      {
+        "id": "received-items",
+        "title": "Delivery received",
+        "pages": 1
+      },
+      {
+        "id": "messages",
+        "title": "Donor inbox",
+        "pages": 1
+      },
+      {
+        "id": "chat",
+        "title": "Chat with staff",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "Registered donor",
+    "title": "Profile & security",
+    "screens": [
+      {
+        "id": "profile",
+        "title": "Profile",
+        "pages": 1
+      },
+      {
+        "id": "edit",
+        "title": "Edit profile",
+        "pages": 1
+      },
+      {
+        "id": "change-email",
+        "title": "Change email",
+        "pages": 1
+      },
+      {
+        "id": "password",
+        "title": "Change password",
+        "pages": 1
+      },
+      {
+        "id": "photo",
+        "title": "Profile photo options",
+        "pages": 1
+      },
+      {
+        "id": "about",
+        "title": "About us",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "SMC staff",
+    "title": "Overview & donors",
+    "screens": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "pages": 2
+      },
+      {
+        "id": "priority",
+        "title": "All priority updates",
+        "pages": 2
+      },
+      {
+        "id": "staff-alerts",
+        "title": "Notifications",
+        "pages": 1
+      },
+      {
+        "id": "donors",
+        "title": "Donor directory",
+        "pages": 1
+      },
+      {
+        "id": "donor-card",
+        "title": "Edit donor & history",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "SMC staff",
+    "title": "Announcements",
+    "screens": [
+      {
+        "id": "empty-posts",
+        "title": "No announcements",
+        "pages": 1
+      },
+      {
+        "id": "new-post",
+        "title": "New announcement",
+        "pages": 1
+      },
+      {
+        "id": "posts",
+        "title": "Published updates",
+        "pages": 1
+      },
+      {
+        "id": "edit-post",
+        "title": "Edit announcement",
+        "pages": 1
+      },
+      {
+        "id": "draft",
+        "title": "Saved draft",
+        "pages": 1
+      },
+      {
+        "id": "delete-post",
+        "title": "Delete confirmation",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "SMC staff",
+    "title": "Child health",
+    "screens": [
+      {
+        "id": "health",
+        "title": "Health records",
+        "pages": 2
+      },
+      {
+        "id": "child",
+        "title": "Add child",
+        "pages": 1
+      },
+      {
+        "id": "edit-child",
+        "title": "Edit child profile",
+        "pages": 1
+      },
+      {
+        "id": "daily",
+        "title": "Daily record",
+        "pages": 1
+      },
+      {
+        "id": "visit",
+        "title": "Medical check-up",
+        "pages": 1
+      },
+      {
+        "id": "past",
+        "title": "Care history",
+        "pages": 2
+      }
+    ]
+  },
+  {
+    "role": "SMC staff",
+    "title": "Medication & supplies",
+    "screens": [
+      {
+        "id": "medicines",
+        "title": "Medicine schedule",
+        "pages": 1
+      },
+      {
+        "id": "scheduled",
+        "title": "Scheduled dose",
+        "pages": 1
+      },
+      {
+        "id": "dose",
+        "title": "Add dose",
+        "pages": 1
+      },
+      {
+        "id": "requests",
+        "title": "Published requests",
+        "pages": 2
+      },
+      {
+        "id": "closed",
+        "title": "Closed request",
+        "pages": 2
+      },
+      {
+        "id": "new-request",
+        "title": "New request",
+        "pages": 1
+      },
+      {
+        "id": "manage",
+        "title": "Manage request",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "SMC staff",
+    "title": "Messages & verification",
+    "screens": [
+      {
+        "id": "staff-inbox",
+        "title": "Staff inbox",
+        "pages": 1
+      },
+      {
+        "id": "staff-chat",
+        "title": "Chat with donor",
+        "pages": 1
+      },
+      {
+        "id": "support",
+        "title": "Support history",
+        "pages": 1
+      },
+      {
+        "id": "verify",
+        "title": "Review payment",
+        "pages": 1
+      },
+      {
+        "id": "verified",
+        "title": "Verified payment",
+        "pages": 1
+      },
+      {
+        "id": "confirm",
+        "title": "Verify transfer",
+        "pages": 1
+      },
+      {
+        "id": "flag",
+        "title": "Flag for review",
+        "pages": 1
+      },
+      {
+        "id": "delivery",
+        "title": "Physical delivery",
+        "pages": 1
+      },
+      {
+        "id": "received",
+        "title": "Confirm delivery",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "role": "SMC staff",
+    "title": "Donation settings",
+    "screens": [
+      {
+        "id": "edit-gcash",
+        "title": "GCash account",
+        "pages": 1
+      },
+      {
+        "id": "wallet-setup",
+        "title": "Set up account",
+        "pages": 1
+      },
+      {
+        "id": "edit-maya",
+        "title": "Maya account",
+        "pages": 1
+      },
+      {
+        "id": "save-wallet",
+        "title": "Save account",
+        "pages": 1
+      },
+      {
+        "id": "remove-wallet",
+        "title": "Remove account",
+        "pages": 1
+      },
+      {
+        "id": "logout",
+        "title": "Log out",
+        "pages": 1
+      }
+    ]
+  }
+]
