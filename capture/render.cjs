@@ -112,8 +112,10 @@ async function run() {
       await page.evaluate(() => document.fonts.ready);
     };
     await require('./check-announcements.cjs')({ page, open });
-    if (!process.env.ANNOUNCEMENTS_ONLY)
+    if (!process.env.ANNOUNCEMENTS_ONLY) {
+      await require('./check-settings.cjs')({ page, open });
       await require('./flows.cjs')({ page, open, dir });
+    }
     if (errors.length) throw Error(errors.join('\n'));
   } finally {
     await browser.close();

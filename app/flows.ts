@@ -111,7 +111,6 @@ export const flows = [
     [
       ['priority', 'overview', 'View all'],
       ['staff-alerts', 'overview', 'Bell'],
-      ['logout', 'overview', 'Log out'],
     ],
   ),
   flow(
@@ -180,15 +179,17 @@ export const flows = [
   ),
   flow(
     'SMC staff',
-    'Donation settings',
+    'Settings & donation accounts',
     [
-      ['edit-gcash', 'overview', 'Settings'],
-      ['save-wallet', 'edit-gcash', 'Save account'],
+      ['settings', 'overview', 'Settings'],
+      ['edit-gcash', 'settings', 'Donation accounts'],
       ['edit-maya', 'edit-gcash', 'Maya'],
     ],
     [
-      ['wallet-setup', 'edit-gcash', 'No account'],
+      ['logout', 'settings', 'Log out'],
+      ['save-wallet', 'edit-gcash', 'Save account'],
       ['remove-wallet', 'edit-gcash', 'Remove'],
+      ['wallet-setup', 'edit-gcash', 'No account'],
     ],
   ),
 ];
@@ -201,6 +202,11 @@ export const links: Record<string, string[]> = {
   recover: ['login'],
   'invalid-login': ['login'],
   'invalid-registration': ['register'],
+  health: ['settings'],
+  requests: ['settings'],
+  'staff-inbox': ['settings'],
+  support: ['settings'],
+  settings: ['privacy', 'terms'],
   logout: ['welcome'],
   announcements: ['announcement'],
   announcement: ['announcements'],
@@ -244,5 +250,5 @@ export const links: Record<string, string[]> = {
   received: ['received-items'],
   'wallet-setup': ['save-wallet'],
   'remove-wallet': ['wallet-setup'],
-  'save-wallet': ['gcash'],
+  'save-wallet': ['settings', 'gcash'],
 };

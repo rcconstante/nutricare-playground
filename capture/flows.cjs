@@ -345,26 +345,28 @@ module.exports = async ({ open, page, dir }) => {
     'Children’s multivitamins',
     'Confirm delivery',
   );
-  section(S, 'Donation settings');
-  const settings = 'Donation settings';
-  await shot('edit-gcash', 'GCash account', overview, settings);
-  await shot('wallet-setup', 'Set up account', overview + '&missing', settings);
-  await shot('edit-maya', 'Maya account', overview, settings, 'Maya');
+  section(S, 'Settings & donation accounts');
+  const settings = staff + 'screen=Settings';
+  const accounts = 'Donation accounts';
+  await shot('settings', 'Settings', settings);
+  await shot('edit-gcash', 'GCash account', settings, accounts);
+  await shot('wallet-setup', 'Set up account', settings + '&missing', accounts);
+  await shot('edit-maya', 'Maya account', settings, accounts, 'Maya');
   await shot(
     'save-wallet',
     'Save account',
-    overview,
     settings,
+    accounts,
     'Save GCash account',
   );
   await shot(
     'remove-wallet',
     'Remove account',
-    overview,
     settings,
+    accounts,
     'Remove account',
   );
-  await shot('logout', 'Log out', overview, 'Log out');
+  await shot('logout', 'Log out', settings, 'Log out');
   if (errors.length) throw Error('Recapture: ' + errors.join(','));
   fs.writeFileSync('app/screens.json', JSON.stringify(groups, null, 2) + '\n');
 };

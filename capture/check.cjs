@@ -147,6 +147,21 @@ async function test() {
       'Privacy policy screenshot 5',
     );
     await p.keyboard.press('Escape');
+    for (const id of [
+      'overview',
+      'health',
+      'requests',
+      'staff-inbox',
+      'support',
+    ]) {
+      await p.evaluate((id) => (location.hash = id), id);
+      await step('Settings');
+      await step('GCash account');
+      await step('Settings');
+      await step('Log out');
+      assert.equal(await p.locator('dialog h2').innerText(), 'Log out');
+      await p.keyboard.press('Escape');
+    }
     await p.evaluate(() => (location.hash = 'support'));
     await step('Review payment');
     await step('Verify transfer');

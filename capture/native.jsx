@@ -12,7 +12,7 @@ export const useSafeAreaInsets = () => ({
 });
 export const SafeAreaView = View,
   useHeaderHeight = () => 0,
-  useNavigation = () => ({}),
+  useNavigation = () => navigation,
   useFocusEffect = () => {};
 export const launchImageLibraryAsync = async () => ({
   canceled: false,

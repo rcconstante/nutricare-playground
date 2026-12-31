@@ -447,8 +447,13 @@
   },
   {
     "role": "SMC staff",
-    "title": "Donation settings",
+    "title": "Settings & donation accounts",
     "screens": [
+      {
+        "id": "settings",
+        "title": "Settings",
+        "pages": 1
+      },
       {
         "id": "edit-gcash",
         "title": "GCash account",
