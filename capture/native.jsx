@@ -28,7 +28,9 @@ const navigation = {
   navigate: (name, params) => {
     window.lastNavigation = { name, params };
   },
-  goBack: () => {},
+  goBack: () => {
+    window.didGoBack = true;
+  },
 };
 export function NavigationContainer({ children }) {
   return children;
@@ -64,6 +66,18 @@ function Navigator({ children, initialRouteName, tabBar: Bar, screenOptions }) {
   const routes = screens.map((s) => ({ name: s.name, key: s.name }));
   return (
     <View style={{ flex: 1, backgroundColor: '#FBFCFE' }}>
+      {options.presentation === 'transparentModal' && (
+        <img
+          alt=""
+          src="../../public/screens/login.webp"
+          style={{
+            position: 'absolute',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+          }}
+        />
+      )}
       {Bar ? (
         <View
           style={{

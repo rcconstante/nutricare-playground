@@ -358,3 +358,13 @@
     display: none;
   }
 }
+
+.landing .terms {
+  color: #174da6;
+  font-size: 14px;
+  margin-top: 12px;
+  gap: 4px;
+}
+.landing .terms:hover {
+  text-decoration: underline;
+}

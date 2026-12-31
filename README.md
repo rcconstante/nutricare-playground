@@ -17,3 +17,9 @@ Keep signing material and environment files outside this repository. For each up
 Keep the NutriCare Expo project in ../nutricare. Use Node 24, npm ci, then install a local Playwright Chromium shell with npx playwright-core install chromium --only-shell or set CHROME_PATH to its executable. Run npm run capture, npm run offline and npm run check. Then rebuild Next.js. npm run capture reads the adjacent project without writing to it. The delivered gallery works without that project.
 
 capture/render.cjs bundles the current mobile screens with React Native Web. capture/native.jsx supplies a phone-sized navigation shell and local service adapters. capture/flows.cjs opens each screen and its relevant forms, records scroll positions and writes app/screens.json and public/screens. The capture pass normalizes broken apostrophes and separators in displayed copy. Receipt, profile, wallet, conversation and health data are fictional. UI rendered by the operating system, including the keyboard, image picker and crop tool, is outside this gallery. Native alerts and the navigation shell are approximations. No API, Supabase credentials, or payment integration are required.
+
+## Updating the Terms and Conditions
+
+Edit [public/terms.json](public/terms.json), including the revision date. Keep plain text fields for updated, contact and the list of sections with heading and body. The website at /terms and the app from 1.0.3 use the same source. Preserve the /terms.json URL on the production domain. Deploying the website updates the next time someone opens the popup. No APK build is needed for text edits.
+
+Run npm run build and npm run test:landing before publishing. Captured screens and the offline gallery are snapshots. Refresh them via the capture procedure above if the wording changes. Include access to the site and domain in project handover.

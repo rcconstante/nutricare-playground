@@ -5,6 +5,13 @@ const config: NextConfig = {
   async headers() {
     return [
       {
+        source: '/terms.json',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+        ],
+      },
+      {
         source: '/downloads/:file.apk',
         headers: [
           {

@@ -17,9 +17,9 @@ async function main() {
       const name = decodeURIComponent(url.pathname);
       if (url.host !== 'nutricare.test' || name.includes('..'))
         return route.abort();
-      const file = ['/', '/playground'].includes(name)
+      const file = ['/', '/playground', '/terms'].includes(name)
         ? '.next/server/app/' +
-          (name === '/' ? 'index' : 'playground') +
+          (name === '/' ? 'index' : name.slice(1)) +
           '.html'
         : name.startsWith('/_next/')
           ? '.next/' + name.slice(7)
@@ -70,6 +70,28 @@ async function main() {
     await page.getByLabel('Choose flow').waitFor();
     assert.equal(new URL(page.url()).pathname, '/playground');
     await page.getByRole('link', { name: 'NutriCare home' }).click();
+    await download.waitFor();
+    const terms = require('../public/terms.json');
+    await page.getByRole('link', { name: 'Terms and Conditions' }).click();
+    await page.getByRole('heading', { name: 'Terms and Conditions' }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/terms');
+    for (const section of terms.sections) {
+      await page.getByRole('heading', { name: section.heading }).waitFor();
+      await page.getByText(section.body, { exact: true }).waitFor();
+    }
+    for (const width of [320, 390, 768, 1366]) {
+      await page.setViewportSize({ width, height: 800 });
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+    }
+    await page
+      .getByRole('link', { name: terms.sections.at(-1).heading })
+      .click();
+    assert.equal(new URL(page.url()).hash, '#section-' + terms.sections.length);
+    await page.getByRole('link', { name: 'Back to home' }).click();
     await download.waitFor();
     assert.deepEqual(errors, []);
     console.log(

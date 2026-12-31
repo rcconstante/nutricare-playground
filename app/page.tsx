@@ -80,6 +80,9 @@ export default function Landing() {
           <p className={styles.warning}>
             For testing only. Use fictional records and sample receipts.
           </p>
+          <a className={styles.terms} href="/terms">
+            Terms and Conditions <ArrowUpRight size={15} />
+          </a>
         </div>
         <div className={styles.preview}>
           <div className={styles.device}>
