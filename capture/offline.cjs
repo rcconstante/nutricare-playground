@@ -20,7 +20,7 @@ const bundle = esbuild.buildSync({
     loader: 'tsx',
     resolveDir: 'app',
     contents:
-      read('app/page.tsx')
+      read('app/Board.tsx')
         .replace('export default function Board', 'function Board')
         .replace('src="/mark.svg"', 'src={window.assets["/mark.svg"]}')
         .replace(/src=\{src\((.*?)\)\}/g, 'src={window.assets[src($1)]}')

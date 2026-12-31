@@ -8,7 +8,8 @@
     "capture": "node capture/render.cjs",
     "typecheck": "tsc --noEmit",
     "offline": "node capture/offline.cjs",
-    "check": "node capture/check.cjs"
+    "check": "node capture/check.cjs",
+    "test:landing": "node capture/test-landing.cjs"
   },
   "dependencies": {
     "lucide-react": "latest",
