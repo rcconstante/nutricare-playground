@@ -6,7 +6,7 @@ const data = (file, mime) =>
   mime +
   ';base64,' +
   fs.readFileSync('public/' + file).toString('base64');
-const css = read('app/styles.css').replace(
+const css = (read('app/base.css') + read('app/styles.css')).replace(
   /url\(\/(\w+\.ttf)\)/g,
   (_, f) => 'url(' + data(f, 'font/ttf') + ')',
 );
@@ -20,12 +20,7 @@ const bundle = esbuild.buildSync({
     loader: 'tsx',
     resolveDir: 'app',
     contents:
-      read('app/Board.tsx')
-        .replace('export default function Board', 'function Board')
-        .replace('src="/mark.svg"', 'src={window.assets["/mark.svg"]}')
-        .replace(/src=\{src\((.*?)\)\}/g, 'src={window.assets[src($1)]}')
-        .replace(/href=\{src\((.*?)\)\}/g, 'href={window.assets[src($1)]}') +
-      '\nimport {createRoot} from "react-dom/client";createRoot(document.getElementById("root")).render(<Board/>);',
+      'import Board from "./Board";import {createRoot} from "react-dom/client";createRoot(document.getElementById("root")).render(<Board/>);',
   },
 });
 const credits = [

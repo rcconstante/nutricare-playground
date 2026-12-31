@@ -1,532 +1,392 @@
 'use client';
+import { useState, useEffect, useRef } from 'react';
 import {
-  useState,
-  useRef,
-  useEffect,
-  useLayoutEffect,
-  useCallback,
-} from 'react';
-import {
+  GitFork,
+  Layers,
+  ChevronDown,
+  X,
+  ChevronUp,
+  Search,
   ArrowLeft,
   ArrowRight,
-  ChevronDown,
-  ChevronUp,
-  PanelLeft,
-  Minus,
-  Plus,
-  Scan,
-  Hand,
-  HeartHandshake,
-  ShieldCheck,
-  UsersRound,
-  X,
   Download,
-  Search,
-  Maximize2,
-  Layers3,
+  Share2,
+  Check,
+  Workflow,
+  LayoutGrid,
+  ArrowUpRight,
 } from 'lucide-react';
-import groups from './screens.json';
-const roles = ['Account', 'Registered donor', 'SMC staff'];
-const icons = [ShieldCheck, HeartHandshake, UsersRound];
-const screens = groups.flatMap((g, row) =>
-  g.screens.map((s, col) => ({ ...s, row, col, group: g.title, role: g.role })),
-);
-type Screen = (typeof screens)[number];
-const src = (id: string, page = 1) =>
-  '/screens/' + id + (page === 1 ? '' : '-' + page) + '.webp';
-const H = 750,
-  W = 340,
-  pad = 48;
-const width =
-  Math.max(...groups.map((g) => g.screens.length)) * W + pad * 2 - 64;
-const height = H * groups.length + 100;
-const bounded = (n: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, n));
-function Inspector({
-  screen,
+import Canvas from './Canvas';
+import {
+  boards,
+  frames,
+  number,
+  shot,
+  names,
+  roles,
+  byId,
+  asset,
+  neighbors,
+  type Frame,
+} from './model';
+
+function Inspect({
+  node,
+  open,
   close,
-  change,
+  focus,
 }: {
-  screen: Screen;
+  node: Frame;
+  open: (n: Frame) => void;
   close: () => void;
-  change: (s: Screen) => void;
+  focus: () => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const [page, setPage] = useState(1);
-  const index = screens.indexOf(screen);
-  const step = (dir: number) => {
-    const next = screens[index + dir];
-    if (next) {
-      setPage(1);
-      change(next);
-    }
-  };
+  const modal = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const modal = ref.current!;
-    modal.showModal();
-    return () => modal.close();
+    const el = modal.current!;
+    el.showModal();
+    return () => el.close();
   }, []);
-  const wheelAt = useRef(0);
-  const touch = useRef([0, 0]);
+  const b = boards[node.board];
+
+  const back = node.from ? byId.get(node.from) : undefined;
+  const next = neighbors(node);
+  const [part, setPart] = useState(1);
+  const wheel = useRef(0);
+  const start = useRef<[number, number] | null>(null);
+  const scroll = (amount: number) =>
+    setPart((p) => Math.max(1, Math.min(node.pages, p + amount)));
+  const [copied, mark] = useState(false);
+  const share = async () => {
+    if (location.protocol === 'file:') {
+      await navigator.clipboard.writeText(
+        node.title + ' · ' + b.title + ' #' + node.id,
+      );
+    } else await navigator.clipboard.writeText(location.href);
+    mark(true);
+    setTimeout(() => mark(false), 1800);
+  };
+  const jump = (step: number) => {
+    const dest = frames[node.index + step];
+    if (dest) open(dest);
+  };
   return (
     <dialog
-      ref={ref}
+      ref={modal}
       aria-label="Screenshot viewer"
       onCancel={close}
       onClick={(e) => {
-        if (e.target === ref.current) close();
+        if (e.target === modal.current) close();
       }}
       onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') step(-1);
-        if (e.key === 'ArrowRight') step(1);
-        if (e.key === 'ArrowDown')
-          setPage((p) => Math.min(p + 1, screen.pages));
-        if (e.key === 'ArrowUp') setPage((p) => Math.max(1, p - 1));
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          scroll(e.key === 'ArrowDown' ? 1 : -1);
+        }
+        if (e.key === 'ArrowLeft') jump(-1);
+        if (e.key === 'ArrowRight') jump(1);
       }}
     >
-      <div className="inspectHead">
-        <div>
-          <small>
-            {screen.role} / {screen.group}
-          </small>
-          <h2>{screen.title}</h2>
-        </div>
-        <div className="line">
-          <a
-            className="btn"
-            href={src(screen.id, page)}
-            download={screen.id + '-' + page + '.webp'}
-            title="Download screenshot"
-            aria-label="Download screenshot"
-          >
-            <Download />
-          </a>
-          <button title="Close" aria-label="Close" onClick={close}>
-            <X />
-          </button>
-        </div>
-      </div>
-      <div
-        className="view"
-        onWheel={(e) => {
-          if (Math.abs(e.deltaY) < 8 || Date.now() - wheelAt.current < 320)
-            return;
-          wheelAt.current = Date.now();
-          setPage((p) => bounded(p + (e.deltaY > 0 ? 1 : -1), 1, screen.pages));
-        }}
-        onTouchStart={(e) =>
-          (touch.current = [e.touches[0].clientX, e.touches[0].clientY])
-        }
-        onTouchEnd={(e) => {
-          const x = e.changedTouches[0].clientX - touch.current[0],
-            y = e.changedTouches[0].clientY - touch.current[1];
-          if (Math.abs(x) > 55 && Math.abs(x) > Math.abs(y))
-            step(x < 0 ? 1 : -1);
-          else if (Math.abs(y) > 55)
-            setPage((p) => bounded(p + (y < 0 ? 1 : -1), 1, screen.pages));
-        }}
-      >
-        <button
-          aria-label="Previous screen"
-          disabled={!index}
-          onClick={() => step(-1)}
+      <div className="inspector">
+        <div
+          className="preview"
+          onWheel={(e) => {
+            if (Math.abs(e.deltaY) < 8 || Date.now() - wheel.current < 280)
+              return;
+            wheel.current = Date.now();
+            scroll(e.deltaY > 0 ? 1 : -1);
+          }}
+          onTouchStart={(e) => {
+            start.current =
+              e.touches.length === 1
+                ? [e.touches[0].clientX, e.touches[0].clientY]
+                : null;
+          }}
+          onTouchEnd={(e) => {
+            if (!start.current) return;
+            const dx = e.changedTouches[0].clientX - start.current[0],
+              dy = e.changedTouches[0].clientY - start.current[1];
+            start.current = null;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy))
+              jump(dx < 0 ? 1 : -1);
+            else if (Math.abs(dy) > 55) scroll(dy < 0 ? 1 : -1);
+          }}
         >
-          <ArrowLeft />
-        </button>
-        <img
-          src={src(screen.id, page)}
-          alt={screen.title + ' screenshot ' + page}
-        />
-        <button
-          aria-label="Next screen"
-          disabled={index === screens.length - 1}
-          onClick={() => step(1)}
-        >
-          <ArrowRight />
-        </button>
-      </div>
-      <div className="viewFoot">
-        <span>
-          Screen {index + 1} of {screens.length}
-        </span>
-        {screen.pages > 1 && (
-          <div className="line">
-            <button
-              disabled={page === 1}
-              aria-label="Scroll up"
-              onClick={() => setPage(page - 1)}
-            >
-              <ChevronUp />
-            </button>{' '}
-            Part {page} / {screen.pages}{' '}
-            <button
-              disabled={page === screen.pages}
-              aria-label="Scroll down"
-              onClick={() => setPage(page + 1)}
-            >
-              <ChevronDown />
+          <img
+            alt={node.title + ' screenshot ' + part}
+            src={shot(node, part)}
+          />
+          {node.pages > 1 && (
+            <div className="parts">
+              <button
+                title="Scroll up"
+                disabled={part === 1}
+                onClick={() => scroll(-1)}
+              >
+                <ChevronUp />
+              </button>
+              <span aria-live="polite">
+                {part} / {node.pages}
+              </span>
+              <button
+                title="Scroll down"
+                disabled={part === node.pages}
+                onClick={() => scroll(1)}
+              >
+                <ChevronDown />
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="info">
+          <div className="row">
+            <small>
+              {names[b.role]} / {number(node.index)}
+            </small>
+            <button className="square" title="Close" onClick={close}>
+              <X />
             </button>
           </div>
-        )}
+          <h2>{node.title}</h2>
+          <p>{b.title}</p>
+          <div className="row actions">
+            <button title="Show flow" onClick={focus}>
+              <Workflow /> Show flow
+            </button>
+            <a
+              title="Download screenshot"
+              href={shot(node, part)}
+              download={node.id + (part > 1 ? '-' + part : '') + '.webp'}
+            >
+              <Download />
+            </a>
+            <button
+              title="Copy reference"
+              onClick={() =>
+                share().catch(() => window.prompt('Copy link', location.href))
+              }
+            >
+              {copied ? <Check /> : <Share2 />}
+            </button>
+          </div>
+          <div className="paths" key={node.id}>
+            {back && (
+              <>
+                <small>From</small>
+                <button onClick={() => open(back)}>
+                  <ArrowLeft />
+                  {back.title}
+                </button>
+              </>
+            )}
+            <small>Destinations</small>
+            {next.map((n) => (
+              <button key={n.id} onClick={() => open(n)}>
+                {n.role !== node.role ? names[n.role] + ' / ' : ''}
+                {n.title}
+                <ArrowUpRight />
+              </button>
+            ))}
+            {!next.length && <p>End of this branch</p>}
+          </div>
+          <div className="row pageNav">
+            <button
+              title="Previous screen"
+              disabled={node.index === 0}
+              onClick={() => jump(-1)}
+            >
+              <ArrowLeft />
+            </button>
+            {node.index + 1} / {frames.length}
+            <button
+              title="Next screen"
+              disabled={node.index + 1 === frames.length}
+              onClick={() => jump(1)}
+            >
+              <ArrowRight />
+            </button>
+          </div>
+        </div>
       </div>
     </dialog>
   );
 }
+
 export default function Board({ home }: { home?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1),
-    z = useRef(1);
-  const [active, setActive] = useState(0);
-  const [sidebar, show] = useState(true);
-  const [selected, select] = useState<Screen>();
-  const [search, filter] = useState('');
-  const [drag, setDrag] = useState(false);
-  const points = useRef(new Map<number, { x: number; y: number }>());
-  const gesture = useRef({ x: 0, y: 0, dx: 0, dy: 0, d: 0, moved: false });
-  const zoom = useCallback((value: number, x?: number, y?: number) => {
-    const el = ref.current!;
-    const next = bounded(value, 0.12, 2);
-    const cx = x ?? el.clientWidth / 2,
-      cy = y ?? el.clientHeight / 2;
-    const k = next / z.current;
-    const left = (el.scrollLeft + cx) * k - cx,
-      top = (el.scrollTop + cy) * k - cy;
-    z.current = next;
-    setScale(next);
-    el.style.setProperty('--z', String(next));
-    el.scrollTo(left, top);
-  }, []);
-  const jump = useCallback(
-    (row: number, col = 0, fit = false) => {
-      const el = ref.current!;
-      const mobile = window.innerWidth <= 760;
-      if (mobile) show(false);
-      const w = el.clientWidth;
-      const size = fit
-        ? Math.min(
-            w / (W * groups[row].screens.length + 30),
-            el.clientHeight / H,
-          )
-        : Math.min(
-            1.12,
-            (el.clientHeight - 64) / H,
-            w /
-              (mobile
-                ? 360
-                : Math.min(Math.max(2, Math.round(w / 310)), 4) * W),
-          );
-      zoom(size);
-      el.scrollTo({ left: col * W * z.current, top: row * H * z.current });
-      setActive(row);
-    },
-    [zoom],
-  );
-  useLayoutEffect(() => {
-    const el = ref.current!;
-    jump(0);
-    const wheel = (e: WheelEvent) => {
-      if (e.ctrlKey || e.metaKey) {
-        e.preventDefault();
-        const r = el.getBoundingClientRect();
-        zoom(
-          z.current * Math.exp(-e.deltaY * 0.006),
-          e.clientX - r.left,
-          e.clientY - r.top,
-        );
-      }
-    };
-    el.addEventListener('wheel', wheel, { passive: false });
-    return () => el.removeEventListener('wheel', wheel);
-  }, [jump, zoom]);
-  function resetPointers() {
-    const el = ref.current!,
-      r = el.getBoundingClientRect(),
-      [a, b = a] = Array.from(points.current.values());
-    if (!a) return;
-    gesture.current = {
-      x: (a.x + b.x) / 2 - r.left,
-      y: (a.y + b.y) / 2 - r.top,
-      dx: el.scrollLeft,
-      dy: el.scrollTop,
-      d: Math.hypot(a.x - b.x, a.y - b.y),
-      moved: points.current.size > 1,
-    };
-  }
-  function release(id: number) {
-    if (!points.current.delete(id)) return;
-    if (points.current.size) {
-      resetPointers();
-      gesture.current.moved = true;
-    } else setDrag(false);
-  }
-  const go = (s: Screen) => {
-    filter('');
-    jump(s.row, s.col);
-    select(s);
-  };
-  return (
-    <main>
-      <header>
-        <button
-          title="Toggle flows"
-          aria-label="Toggle flows"
-          onClick={() => show(!sidebar)}
-        >
-          <PanelLeft />
-        </button>
-        <a className="boardBrand" href={home} aria-label="NutriCare home">
-          <img src="/mark.svg" width="32" height="32" alt="" />
-          <strong>NutriCare</strong>
-        </a>
-        <span className="crumb">/</span>
-        <span className="crumb">Screen flows</span>
-        <div className="switch">
-          {roles.map((role, i) => (
-            <button
-              key={role}
-              aria-pressed={groups[active].role === role}
-              onClick={() => {
-                filter('');
-                jump(groups.findIndex((g) => g.role === role));
-              }}
-            >
-              {['Account', 'Donor', 'Staff'][i]}
-            </button>
-          ))}
-        </div>
-        <span className="total">
-          <Layers3 />
-          {screens.length} screens
-        </span>
-      </header>
-      <div className="shell">
-        {sidebar && (
-          <>
-            <div className="scrim" onClick={() => show(false)} />
-            <aside>
-              <label>
-                <Search />
-                <input
-                  placeholder="Find a screen"
-                  value={search}
-                  onChange={(e) => filter(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape') filter('');
-                  }}
-                />
-                {search && (
-                  <button aria-label="Clear search" onClick={() => filter('')}>
-                    <X />
-                  </button>
-                )}
-              </label>
-              <nav>
-                {search.trim() ? (
-                  <Results query={search} go={go} />
-                ) : (
-                  roles.map((role, i) => {
-                    const Icon = icons[i];
-                    return (
-                      <section key={role}>
-                        <h3>
-                          <Icon />
-                          {role}
-                        </h3>
-                        {groups.map(
-                          (g, row) =>
-                            g.role === role && (
-                              <button
-                                key={g.title}
-                                aria-current={active === row}
-                                onClick={() => jump(row)}
-                              >
-                                {g.title}
-                                <span>{g.screens.length}</span>
-                              </button>
-                            ),
-                        )}
-                      </section>
-                    );
-                  })
-                )}
-              </nav>
-              <footer>
-                <Hand /> Drag to pan · Ctrl + scroll to zoom
-              </footer>
-            </aside>
-          </>
-        )}
-        <div
-          ref={ref}
-          tabIndex={0}
-          role="region"
-          aria-label="Screen canvas"
-          className={'canvas' + (drag ? ' dragging' : '')}
-          onScroll={(e) =>
-            setActive(
-              bounded(
-                Math.floor(
-                  (e.currentTarget.scrollTop +
-                    Math.min(
-                      e.currentTarget.clientHeight * 0.32,
-                      350 * z.current,
-                    )) /
-                    (H * z.current),
-                ),
-                0,
-                groups.length - 1,
-              ),
-            )
-          }
-          onPointerDown={(e) => {
-            if (e.button > 1) return;
-            points.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-            resetPointers();
-          }}
-          onPointerMove={(e) => {
-            if (!points.current.has(e.pointerId)) return;
-            const el = e.currentTarget,
-              g = gesture.current,
-              r = el.getBoundingClientRect();
-            points.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-            const [a, b = a] = Array.from(points.current.values()),
-              x = (a.x + b.x) / 2 - r.left,
-              y = (a.y + b.y) / 2 - r.top;
-            if (!g.moved && Math.hypot(x - g.x, y - g.y) < 4) return;
-            g.moved = true;
-            setDrag(true);
-            if (!el.hasPointerCapture(e.pointerId))
-              el.setPointerCapture(e.pointerId);
-            if (g.d) {
-              const d = Math.hypot(a.x - b.x, a.y - b.y);
-              zoom((z.current * d) / g.d, x, y);
-              resetPointers();
-            } else el.scrollTo(g.dx + g.x - x, g.dy + g.y - y);
-          }}
-          onPointerUp={(e) => release(e.pointerId)}
-          onPointerCancel={(e) => release(e.pointerId)}
-          onPointerLeave={(e) => {
-            if (!e.currentTarget.hasPointerCapture(e.pointerId))
-              release(e.pointerId);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === '+' || e.key === '=') zoom(scale * 1.2);
-            if (e.key === '-') zoom(scale / 1.2);
-            if (e.key === '0') jump(active, 0, true);
-          }}
-        >
-          <div
-            className="space"
-            style={{
-              width: 'calc(' + width + 'px * var(--z) + 25vw)',
-              height: 'calc(' + height + 'px * var(--z) + 55vh)',
-            }}
-          >
-            <div className="board" style={{ width }}>
-              {groups.map((g, row) => (
-                <article key={g.title} style={{ height: H }}>
-                  <div className="sectiontitle">
-                    <span>{String(row + 1).padStart(2, '0')}</span>
-                    <h2>{g.title}</h2>
-                    <small>{g.role}</small>
-                  </div>
-                  <div className="strip">
-                    {screens
-                      .filter((s) => s.row === row)
-                      .map((s, i) => (
-                        <div className="tile" key={s.id}>
-                          <button
-                            title={'Open ' + s.title}
-                            aria-label={'Inspect ' + s.title}
-                            onClick={(e) => {
-                              if (e.detail === 0 || !gesture.current.moved)
-                                select(s);
-                            }}
-                          >
-                            <div className="caption">
-                              <span>{s.title}</span>
-                              {s.pages > 1 && (
-                                <small>
-                                  <Layers3 />
-                                  {s.pages}
-                                </small>
-                              )}
-                              <Maximize2 />
-                            </div>
-                            <img
-                              alt={s.title}
-                              src={src(s.id)}
-                              draggable={false}
-                              loading={row < 2 ? 'eager' : 'lazy'}
-                            />
-                          </button>
-                          {i < g.screens.length - 1 && <div className="link" />}
-                        </div>
-                      ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="dock">
-          <button
-            title="Fit flow (0)"
-            aria-label="Fit flow"
-            onClick={() => jump(active, 0, true)}
-          >
-            <Scan />
-          </button>
-          <i />
-          <button
-            aria-label="Zoom out"
-            disabled={scale <= 0.12}
-            onClick={() => zoom(scale / 1.2)}
-          >
-            <Minus />
-          </button>
-          <button
-            className="percent"
-            title="Reset zoom"
-            onClick={() => zoom(1)}
-          >
-            {Math.round(scale * 100)}%
-          </button>
-          <button
-            aria-label="Zoom in"
-            disabled={scale >= 2}
-            onClick={() => zoom(scale * 1.2)}
-          >
-            <Plus />
-          </button>
-        </div>
-      </div>
-      {selected && (
-        <Inspector
-          screen={selected}
-          close={() => select(undefined)}
-          change={go}
-        />
-      )}
-    </main>
-  );
-}
-function Results({ query, go }: { query: string; go: (s: Screen) => void }) {
-  const found = screens.filter((s) =>
-    [s.title, s.role, s.group]
-      .join(' ')
+  const [index, setIndex] = useState(0),
+    [target, setTarget] = useState<Frame>(),
+    [wires, wire] = useState(true);
+  const [grid, all] = useState(false),
+    [query, search] = useState(''),
+    [selected, select] = useState<Frame>();
+  const board = boards[index],
+    role = board.role;
+  const visible = frames.filter((n) =>
+    (n.title + ' ' + n.role + ' ' + boards[n.board].title + ' ' + n.label)
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );
+  const flows = boards.filter((b) => b.role === role);
+  const change = (id: number, focus?: Frame) => {
+    setTarget(focus ? { ...focus } : undefined);
+    setIndex(id);
+    all(false);
+    search('');
+  };
+  const open = (n: Frame) => {
+    select(n);
+    history.replaceState(null, '', '#' + n.id);
+  };
+  function close() {
+    select(undefined);
+    history.replaceState(null, '', location.href.split('#')[0]);
+  }
+  useEffect(() => {
+    const read = () => {
+      const node = byId.get(location.hash.slice(1));
+      if (node) {
+        change(node.board, node);
+        select(node);
+      } else select(undefined);
+    };
+    read();
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  }, []);
   return (
-    <section>
-      <h3>{found.length} results</h3>
-      {found.map((s) => (
-        <button className="result" key={s.id} onClick={() => go(s)}>
-          {s.title}
-          <small>{s.role}</small>
-        </button>
-      ))}
-    </section>
+    <main>
+      <header>
+        <a className="brand" href={home} aria-label="NutriCare home">
+          <img src={asset('/mark.svg')} alt="" />
+          <div>
+            NutriCare<small>Playground</small>
+          </div>
+        </a>
+        <div className="seg roles">
+          {roles.map((r) => (
+            <button
+              key={r}
+              aria-pressed={!grid && r === role}
+              onClick={() => change(boards.findIndex((b) => b.role === r))}
+            >
+              {names[r]}
+            </button>
+          ))}
+        </div>
+        <div className="seg modes">
+          <button
+            title="Canvas"
+            aria-pressed={!grid}
+            onClick={() => all(false)}
+          >
+            <Workflow />
+            <span>Canvas</span>
+          </button>
+          <button
+            title="All screens"
+            aria-pressed={grid}
+            onClick={() => {
+              all(true);
+              search('');
+            }}
+          >
+            <LayoutGrid />
+            <span>All screens ({frames.length})</span>
+          </button>
+        </div>
+      </header>
+      <div className="bar">
+        {!grid ? (
+          <>
+            <div className="select">
+              <Layers />
+              <select
+                aria-label="Choose flow"
+                value={index}
+                onChange={(e) => change(Number(e.target.value))}
+              >
+                {flows.map((b, i) => (
+                  <option value={b.index} key={b.index}>
+                    {number(i)} {b.title}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown />
+            </div>
+            <span className="count">{board.nodes.length} screens</span>
+            <button
+              className="wire"
+              aria-pressed={wires}
+              onClick={() => wire(!wires)}
+            >
+              <GitFork /> Wiring <b>{wires ? 'on' : 'off'}</b>
+            </button>
+          </>
+        ) : (
+          <>
+            <label>
+              <Search />
+              <input
+                aria-label="Find a screen"
+                value={query}
+                placeholder="Search screens and flows"
+                onChange={(e) => search(e.target.value)}
+              />
+            </label>
+            <span className="count">{visible.length} screens</span>
+          </>
+        )}
+      </div>
+      {grid ? (
+        <div className="gallery">
+          {boards.map((b) => {
+            const items = visible.filter((n) => n.board === b.index);
+            if (!items.length) return null;
+            return (
+              <section key={b.title}>
+                <h2>
+                  {names[b.role]} / {b.title}
+                  <button onClick={() => change(b.index)}>
+                    View flow <ArrowUpRight />
+                  </button>
+                </h2>
+                <div>
+                  {items.map((n) => (
+                    <button key={n.id} onClick={() => open(n)}>
+                      <img loading="lazy" src={shot(n)} alt="" />
+                      <span>
+                        {number(n.index)} · {n.title}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+          {!visible.length && <p>No matching screens.</p>}
+        </div>
+      ) : (
+        <Canvas
+          key={index + '-' + (target?.id || '')}
+          target={target}
+          board={board}
+          open={open}
+          wires={wires}
+          change={change}
+        />
+      )}
+      {selected && (
+        <Inspect
+          key={selected.id}
+          node={selected}
+          close={close}
+          open={open}
+          focus={() => {
+            change(selected.board, selected);
+            close();
+          }}
+        />
+      )}
+    </main>
   );
 }

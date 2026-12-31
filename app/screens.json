@@ -67,7 +67,7 @@
       {
         "id": "terms",
         "title": "Terms & conditions",
-        "pages": 4
+        "pages": 3
       }
     ]
   },
@@ -79,6 +79,16 @@
         "id": "home",
         "title": "Donor home",
         "pages": 2
+      },
+      {
+        "id": "announcements",
+        "title": "All announcements",
+        "pages": 1
+      },
+      {
+        "id": "announcement",
+        "title": "Announcement detail",
+        "pages": 1
       },
       {
         "id": "donor-alerts",

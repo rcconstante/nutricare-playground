@@ -37,12 +37,17 @@ async function build() {
       '@react-navigation/elements': shim,
       'react-native-safe-area-context': shim,
       'expo-image-picker': shim,
+      'expo-crypto': shim,
       'expo-sqlite/kv-store': shim,
     },
     plugins: [
       {
         name: 'fixture',
         setup(b) {
+          b.onLoad({ filter: /[\\/]cloud[\\/](client|useCloud)\.ts$/ }, () => ({
+            contents:
+              'export const preview=true,ready=false;export function client(){throw Error("Offline capture")} export const write=client,disconnect=client,useCloud=client;',
+          }));
           b.onLoad({ filter: /NativeSvgSoundModule/ }, () => ({
             contents: 'export default null',
           }));
@@ -54,7 +59,7 @@ async function build() {
               ';' +
               fs
                 .readFileSync(args.path, 'utf8')
-                .replace('<PreviewProvider>', '<PreviewProvider><Fixture/>'),
+                .replace('<DataProvider>', '<DataProvider><Fixture/>'),
           }));
         },
       },
@@ -106,7 +111,9 @@ async function run() {
       await page.waitForTimeout(125);
       await page.evaluate(() => document.fonts.ready);
     };
-    await require('./flows.cjs')({ page, open, dir });
+    await require('./check-announcements.cjs')({ page, open });
+    if (!process.env.ANNOUNCEMENTS_ONLY)
+      await require('./flows.cjs')({ page, open, dir });
     if (errors.length) throw Error(errors.join('\n'));
   } finally {
     await browser.close();

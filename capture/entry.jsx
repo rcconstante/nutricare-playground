@@ -2,7 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Image, Alert } from 'react-native';
 import { RootNavigator } from '../../nutricare/src/navigation/RootNavigator';
-import { usePreview } from '../../nutricare/src/data/Preview';
+import { useData } from '../../nutricare/src/data/Data';
 Image.resolveAssetSource ||= () => ({ width: 3, height: 1 });
 const receipt =
   '<svg xmlns="http://www.w3.org/2000/svg" width="340" height="400"><rect width="100%" height="100%" fill="#eff6ff"/><circle cx="170" cy="90" r="34" fill="#174da6"/><path d="M154 90l11 11 22-23" stroke="white" stroke-width="5" fill="none"/><g text-anchor="middle" font-family="Arial" fill="#102444"><text x="170" y="165" font-size="20">Sample receipt</text><text x="170" y="220" font-weight="bold" font-size="32">PHP 1,000</text><text x="170" y="280">Example Foundation</text><text x="170" y="350">DEMO · NO FUNDS SENT</text></g></svg>';
@@ -30,18 +30,37 @@ Alert.alert = (title, body, buttons = []) => {
   el.showModal();
 };
 export function Fixture() {
-  const data = usePreview();
+  const data = useData();
   React.useEffect(() => {
+    const now = Math.floor(Date.now() / 3600000) * 3600000;
     const query = new URLSearchParams(location.search);
     if (!query.has('empty')) {
       data.setPosts([
         {
           id: 'delivery',
           title: 'Weekend drop-off hours',
-          body: 'Our team will receive supplies this Saturday from 9 AM to noon. Please message us before you visit.',
-          updated: Date.now() - 3600000,
+          body: 'Our team will receive supplies this Saturday from 9 AM to noon. Please message us before you visit so we can arrange a time to meet you at the main entrance.\n\nPlease keep formula in its original sealed packaging and check the expiry date. Label each box with the item and quantity.\n\nIf you need to change your drop-off time, send a message to the Donation Coordination Team. Thank you for supporting the children in our care.',
+          updated: now - 3600000,
           published: true,
         },
+        ...(query.has('more')
+          ? [
+              {
+                id: 'drive',
+                title: 'School supplies drive',
+                body: 'We are collecting notebooks and pencils this month. See Requests for the quantities we still need.',
+                published: true,
+                updated: now - 86400000,
+              },
+              {
+                id: 'thanks',
+                title: 'Thank you for your support',
+                body: 'Our team received the last boxes of supplies. You can check your donation status in History.',
+                published: true,
+                updated: now - 172800000,
+              },
+            ]
+          : []),
       ]);
       data.setRows((old) =>
         old.map((r) =>

@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 const query = new URLSearchParams(location.search);
 const screen = query.get('screen'),
   tab = query.get('tab');
+export const randomUUID = () => crypto.randomUUID();
 export const useSafeAreaInsets = () => ({
   top: 0,
   bottom: 9,
@@ -23,7 +24,12 @@ export default {
       ? null
       : JSON.stringify({ name: 'Example Foundation', number: '09000000000' }),
 };
-const navigation = { navigate: () => {}, goBack: () => {} };
+const navigation = {
+  navigate: (name, params) => {
+    window.lastNavigation = { name, params };
+  },
+  goBack: () => {},
+};
 export function NavigationContainer({ children }) {
   return children;
 }
@@ -42,7 +48,7 @@ function Navigator({ children, initialRouteName, tabBar: Bar, screenOptions }) {
     email: 'donor@example.com',
     fullName: 'Maria Santos',
     phone: '+639000000000',
-    id: 'MS',
+    id: name === 'Announcement' ? 'delivery' : 'MS',
     mode: query.get('mode'),
     policy: query.get('mode'),
   };
@@ -96,3 +102,5 @@ export const createNativeStackNavigator = () => ({
   Screen: () => null,
 });
 export const createBottomTabNavigator = createNativeStackNavigator;
+
+export const useIsFocused = () => true;

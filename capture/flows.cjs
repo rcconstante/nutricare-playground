@@ -163,7 +163,17 @@ module.exports = async ({ open, page, dir }) => {
     'screen=Legal&mode=Terms and Conditions',
   );
   section(D, 'Home & requests');
-  await shot('home', 'Donor home', home);
+  await shot('home', 'Donor home', home + '&more');
+  await shot(
+    'announcements',
+    'All announcements',
+    donor + 'screen=Announcements&more',
+  );
+  await shot(
+    'announcement',
+    'Announcement detail',
+    donor + 'screen=Announcement&more',
+  );
   await shot('donor-alerts', 'Notifications', home, 'Notifications,');
   await shot('no-requests', 'No requests', needs + '&none');
   await shot('needs', 'Open requests', needs);

@@ -67,7 +67,7 @@ async function main() {
       );
     }
     await page.getByRole('link', { name: 'View playground' }).click();
-    await getButton('Toggle flows').waitFor();
+    await page.getByLabel('Choose flow').waitFor();
     assert.equal(new URL(page.url()).pathname, '/playground');
     await page.getByRole('link', { name: 'NutriCare home' }).click();
     await download.waitFor();

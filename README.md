@@ -2,7 +2,9 @@
 
 Open NutriCare.html in a browser to review the gallery offline. It embeds all screenshots, icons and fonts. The website opens at / with the Android test build. The full gallery remains available at /playground. Run npm ci and npm run dev for development, or npm run build and npm start for production.
 
-Use the role shortcuts, sidebar or search to move between flows. Drag to pan, scroll to move and pinch or Ctrl/Cmd + scroll to zoom. Click a screenshot to inspect it. In the viewer, use left/right for screens and up/down for longer pages. Escape closes the viewer. The arrows between frames show review order, including alternative states. This is a view-only gallery.
+Choose Account, Donor or Staff, then select a flow. Each flow has multiple rows. Solid arrows indicate the main route, and dashed arrows mark alternate actions. Use Wiring to toggle the arrows. Drag or scroll to pan, pinch or Ctrl/Cmd + scroll to zoom, and use Fit to see the full board. All screens searches every role.
+
+Open a phone to inspect its screenshot. Arrow keys move between screens and through the parts of a long page. Swipe on a phone or use the visible controls. Follow destinations to switch flows and roles. Show flow centers the selected phone. The share icon copies a direct link online and a screen reference offline. Escape closes the viewer. The screens use fictional preview data. Login shortcuts are specific to the local demo and the connected APK requires a real test account.
 
 ## Android test build
 

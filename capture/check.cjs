@@ -39,52 +39,161 @@ async function test() {
     );
     p.on('pageerror', (e) => errors.push(e.message));
     await p.goto(pathToFileURL('NutriCare.html').href);
-    await p.waitForSelector('.tile');
+    await p.waitForSelector('.node');
     await p.evaluate(() => document.fonts.ready);
     const snap = async (name) => {
-      await p.waitForTimeout(220);
+      await p.waitForTimeout(110);
       await p.screenshot({ path: 'capture/.output/' + name + '.png' });
     };
-    await snap('desktop');
-    assert.equal(await p.locator('.tile').count(), screens.length);
+    const title = (name) => p.locator('button[title="' + name + '"]');
     const button = (name) => p.getByRole('button', { name, exact: true });
-    await button('Staff').click();
-    await snap('staff-board');
-    assert.ok(await p.locator('.canvas').evaluate((e) => e.scrollTop > 100));
-    const scale = () => p.locator('.percent').innerText();
-    const before = await scale();
-    await button('Zoom in').click();
-    assert.notEqual(await scale(), before);
-    await p.mouse.move(950, 470);
+    const node = (id) => p.locator('[data-id="' + id + '"] .device');
+    const step = (name) =>
+      p.locator('.paths').getByRole('button', { name, exact: true }).click();
+    const getScale = () => title('Reset view').innerText();
+    const pos = () => p.locator('.paper').getAttribute('style');
+    await snap('desktop');
+    const initial = await getScale();
+    await title('Zoom in').click();
+    assert.notEqual(initial, await getScale());
+    const before = await pos();
+    const a = await node('welcome').boundingBox();
+    await p.mouse.move(a.x + 30, a.y + 70);
     await p.mouse.down();
-    await p.mouse.move(540, 420, { steps: 8 });
+    await p.mouse.move(a.x + 176, a.y + 160, { steps: 12 });
     await p.mouse.up();
-    assert.ok(await p.locator('.canvas').evaluate((e) => e.scrollLeft > 150));
+    assert.notEqual(before, await pos());
     assert.equal(await p.locator('dialog').count(), 0);
-    await button('Fit flow').click();
-    await p.locator('input').fill('Privacy policy');
-    await p.locator('.result').first().click();
+    await p.locator('.wire').click();
+    assert.equal(await p.locator('.wires').count(), 0);
+    await p.locator('.wire').click();
+    const found = [];
+    for (const role of ['Account', 'Donor', 'Staff']) {
+      await button(role).click();
+      const indices = await p
+        .locator('option')
+        .evaluateAll((options) => options.map((o) => o.value));
+      for (const idx of indices) {
+        await p.locator('select').selectOption(idx);
+        await title('Fit flow').click();
+        await p.evaluate(() =>
+          Promise.all([...document.images].map((img) => img.decode())),
+        );
+        const result = await p.evaluate(() => {
+          const nodes = [...document.querySelectorAll('.node')];
+          const rect = (s) => s.getBoundingClientRect();
+          const viewport = rect(document.querySelector('.canvas'));
+          const boxes = nodes.map((n) => rect(n.querySelector('.device')));
+          const labels = [...document.querySelectorAll('.wires rect')].map(
+            rect,
+          );
+          const hits = (a, b) =>
+            a.left < b.right &&
+            a.right > b.left &&
+            a.top < b.bottom &&
+            a.bottom > b.top;
+          return {
+            ids: nodes.map((n) => n.dataset.id),
+            rows: new Set(boxes.map((b) => b.top)).size,
+            outside: boxes.some(
+              (b) =>
+                b.left < 0 ||
+                b.top < viewport.top ||
+                b.right > viewport.right ||
+                b.bottom > viewport.bottom - 50,
+            ),
+            badLabel: labels.some(
+              (a, i) =>
+                boxes.some((b) => hits(a, b)) ||
+                labels.slice(i + 1).some((b) => hits(a, b)),
+            ),
+          };
+        });
+        found.push(...result.ids);
+        assert(result.rows >= 2, 'Single row ' + idx);
+        assert(!result.outside, 'Fit bounds ' + idx);
+        assert(!result.badLabel, 'Wire collision ' + idx);
+        await snap('flow' + idx);
+      }
+    }
+    assert.deepEqual(found.sort(), screens.map((n) => n.id).sort());
+    await button('Donor').click();
+    await node('home').click();
     await snap('viewer');
-    await button('Scroll down').click();
-    assert.ok(
-      (await p.locator('dialog img').getAttribute('alt')).endsWith('2'),
+    await title('Scroll down').click();
+    assert.equal(
+      await p.locator('dialog img').getAttribute('alt'),
+      'Donor home screenshot 2',
+    );
+    await step('Announcement detail');
+    await step('All announcements');
+    await step('Announcement detail');
+    assert.equal(
+      await p.locator('dialog h2').innerText(),
+      'Announcement detail',
+    );
+    await title('Show flow').click();
+    assert.equal(
+      await p.locator('.focused').getAttribute('data-id'),
+      'announcement',
+    );
+    await title('All screens').click();
+    assert.equal(await p.locator('.gallery img').count(), screens.length);
+    await p.locator('input').fill('Privacy policy');
+    await p.locator('.gallery section div button').first().click();
+    for (let i = 1; i < 5; i++) await p.keyboard.press('ArrowDown');
+    assert.equal(
+      await p.locator('dialog img').getAttribute('alt'),
+      'Privacy policy screenshot 5',
     );
     await p.keyboard.press('Escape');
-    assert.equal(await p.locator('dialog').count(), 0);
-    await p.setViewportSize({ width: 390, height: 844 });
-    await p.reload();
-    await snap('mobile');
-    await button('Donor').click();
-    await snap('mobile-donor');
-    await button('Inspect Donor home').click();
-    await snap('mobile-view');
-    await button('Next screen').click();
-    assert.equal(await p.locator('dialog h2').innerText(), 'Notifications');
-    await button('Close').click();
-    await button('Toggle flows').click();
-    await snap('mobile-nav');
-    await p.locator('nav button').filter({ hasText: 'Announcements' }).click();
-    assert.equal(await p.locator('aside').count(), 0);
+    await p.evaluate(() => (location.hash = 'support'));
+    await step('Review payment');
+    await step('Verify transfer');
+    await step('Verified payment');
+    await step('Donor / Donation history');
+    await title('Show flow').click();
+    assert.equal(
+      await p.locator('.focused').getAttribute('data-id'),
+      'history',
+    );
+    for (const [width, height] of [
+      [390, 844],
+      [320, 635],
+      [740, 368],
+    ]) {
+      await p.setViewportSize({ width, height });
+      await button('Donor').click();
+      await title('Fit flow').click();
+      await snap('mobile' + width);
+      assert(
+        await p.evaluate(
+          () =>
+            document.documentElement.scrollWidth <= innerWidth &&
+            document.querySelector('.zoom').getBoundingClientRect().left >=
+              document.querySelector('.steps').getBoundingClientRect().right,
+        ),
+      );
+      await node('home').click();
+      await snap('mobile-view' + width);
+      assert(
+        await p.locator('dialog img,.parts,dialog .info').evaluateAll((els) =>
+          els.every((el) => {
+            const b = el.getBoundingClientRect();
+            return (
+              b.left >= 0 &&
+              b.right <= innerWidth &&
+              b.top >= 0 &&
+              b.bottom <= innerHeight
+            );
+          }),
+        ),
+        'Inspector bounds ' + width,
+      );
+      await title('Next screen').click();
+      assert.equal(await p.locator('dialog h2').innerText(), 'Open requests');
+      await title('Close').click();
+    }
     const failed = await p.evaluate(async () => {
       const imgs = Object.values(window.assets).filter((a) =>
         a.startsWith('data:image/'),
