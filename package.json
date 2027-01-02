@@ -6,6 +6,7 @@
     "start": "next start",
     "build": "next build",
     "capture": "node capture/render.cjs",
+    "schema": "node capture/schema.cjs",
     "typecheck": "tsc --noEmit",
     "offline": "node capture/offline.cjs",
     "check": "node capture/check.cjs",

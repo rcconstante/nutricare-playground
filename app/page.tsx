@@ -9,6 +9,7 @@ import {
   X,
   CircleHelp,
   Smartphone,
+  Database,
 } from 'lucide-react';
 import release from './release.json';
 import styles from './landing.module.css';
@@ -39,6 +40,9 @@ export default function Landing() {
           <img src="/mark.svg" width="40" height="40" alt="" />
           NutriCare
         </div>
+        <a className={styles.database} href="/database">
+          <Database size={17} /> Database diagram
+        </a>
         <button
           className={styles.help}
           onClick={() => dialog.current?.showModal()}

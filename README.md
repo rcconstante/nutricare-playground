@@ -23,3 +23,9 @@ capture/render.cjs bundles the current mobile screens with React Native Web. cap
 Edit [public/terms.json](public/terms.json), including the revision date. Keep plain text fields for updated, contact and the list of sections with heading and body. The website at /terms and the app from 1.0.3 use the same source. Preserve the /terms.json URL on the production domain. Deploying the website updates the next time someone opens the popup. No APK build is needed for text edits.
 
 Run npm run build and npm run test:landing before publishing. Captured screens and the offline gallery are snapshots. Refresh them via the capture procedure above if the wording changes. Include access to the site and domain in project handover.
+
+## Database diagram
+
+Open /database from the homepage or playground. Select a table to see its columns and follow relationships. Solid arrows point from a foreign key to its referenced table. Dashed arrows indicate application logic such as private object paths and wallet lookups. Auth and Storage show only the relevant service fields. Download SVG exports the entire diagram regardless of the current zoom.
+
+The site uses a checked-in schema snapshot, with no live database connection. To refresh it, install the adjacent NutriCare mobile project's development dependencies and run npm run schema here. The generator applies the local migrations to a temporary in-memory PostgreSQL instance and exports only column metadata for the nc schema. Check app/database/model.ts for changes to field positions, connectors, descriptions and application links. Run npm run build and npm run test:landing before deployment.

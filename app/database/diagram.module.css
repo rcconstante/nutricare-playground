@@ -1,0 +1,362 @@
+.page {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: #122f51;
+  --border: #d8e3ef;
+}
+.page :is(button, a, select) {
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  text-decoration: none;
+}
+.page :is(button, a, select):focus-visible {
+  outline: 3px solid #79afff;
+}
+.page :is(button, a),
+.page header,
+.tools,
+.zoom,
+.legend,
+.page footer,
+.page footer span,
+.row,
+.tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page :is(button, a) {
+  padding: 9px;
+  border-radius: 9px;
+  justify-content: center;
+}
+.page :is(button, a):hover {
+  background: #eef5ff;
+}
+.page header,
+.tools,
+.page footer {
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.page header {
+  height: 70px;
+  gap: 16px;
+}
+.page .brand {
+  letter-spacing: -0.8px;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 0;
+}
+.page .brand img {
+  border-radius: 10px;
+}
+.page h1 {
+  font-size: 17px;
+  letter-spacing: -0.45px;
+  border-left: 1px solid var(--border);
+  padding-left: 18px;
+}
+.page .play {
+  margin-left: auto;
+  color: #34506e;
+}
+.page .save {
+  color: white;
+  background: #174da6;
+  padding: 11px 15px;
+}
+.page .save:hover {
+  background: #103e91;
+}
+.tools {
+  min-height: 58px;
+  gap: 24px;
+}
+.tools label,
+.zoom {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.tools label {
+  padding-left: 10px;
+  color: #174da6;
+}
+.tools select {
+  padding: 8px 0;
+  max-width: 147px;
+  margin-right: 8px;
+}
+.zoom {
+  margin-left: auto;
+  gap: 0;
+}
+.zoom button {
+  height: 34px;
+}
+.zoom button:nth-child(2) {
+  width: 54px;
+  font-variant-numeric: tabular-nums;
+}
+.zoom button:last-child {
+  border-left: 1px solid var(--border);
+  border-radius: 0 9px 9px 0;
+  padding-inline: 14px;
+}
+.zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.legend,
+.page footer {
+  gap: 22px;
+  font-size: 13px;
+  color: #48617e;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend span:before {
+  content: '';
+  width: 26px;
+  border-top: 2px solid #2a68cb;
+}
+.legend span + span:before {
+  border-top: 2px dashed #8860bd;
+}
+.area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(#d6e0ef 0.9px, transparent 1px) center / 21px 21px,
+    #f6f9fe;
+  user-select: none;
+  cursor: grab;
+}
+.area:active {
+  cursor: grabbing;
+}
+.area > svg {
+  flex: none;
+  margin: auto;
+}
+.area [data-table] {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s;
+}
+.area [data-table] > rect:first-child {
+  filter: drop-shadow(0 3px 4px #122f5110);
+}
+.area [data-table]:focus-visible > rect:first-child {
+  stroke: #174da6;
+  stroke-width: 3;
+}
+.page footer {
+  min-height: 42px;
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+  font-size: 12px;
+}
+.page footer span:last-child {
+  margin-left: auto;
+}
+.details {
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  width: min(440px, 94vw);
+  max-height: 88dvh;
+  color: inherit;
+  box-shadow: 0 16px 60px #0b25433b;
+}
+.details::backdrop {
+  background: #132b4b60;
+  backdrop-filter: blur(2px);
+}
+.details > div {
+  padding: 22px;
+}
+.row h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.row button {
+  margin-left: auto;
+  padding: 5px;
+}
+.details p {
+  margin: 10px 0 0;
+  color: #48617e;
+  line-height: 1.6;
+}
+.details h3 {
+  font-size: 14px;
+  margin: 22px 0 10px;
+}
+.field {
+  padding: 8px 0;
+  border-top: 1px solid #e5ebf4;
+  display: grid;
+  grid-template-columns: 40% 32% 28%;
+  color: #48617e;
+  font-size: 13px;
+}
+.field strong {
+  font-weight: 500;
+  color: #122f51;
+}
+.field span:last-child {
+  text-align: right;
+  font-size: 12px;
+  color: #174da6;
+}
+.details .relation {
+  font-size: 13px;
+  text-align: left;
+  width: 100%;
+  justify-content: space-between;
+  background: #f4f8fe;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.details .relation svg {
+  flex-shrink: 0;
+}
+.relation small {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+@media (max-width: 820px) {
+  .page footer span:last-child {
+    display: none;
+  }
+  .page header,
+  .tools,
+  .page footer {
+    padding-inline: 12px;
+    gap: 10px;
+  }
+  .tools {
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+  .page .save span {
+    display: none;
+  }
+  .legend {
+    font-size: 12px;
+  }
+}
+@media (max-width: 690px) {
+  .page header {
+    height: 56px;
+  }
+  .page .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .page h1 {
+    font-size: 15px;
+    border: 0;
+    padding: 0;
+  }
+  .page .play {
+    font-size: 12px;
+    padding: 4px;
+    gap: 2px;
+  }
+  .page .save {
+    padding: 9px;
+  }
+  .tools label {
+    flex: 1;
+    min-width: 0;
+    max-width: 220px;
+    gap: 4px;
+    padding-left: 7px;
+  }
+  .tools select {
+    min-width: 0;
+    flex: 1;
+    margin-right: 4px;
+    font-size: 12px;
+  }
+  .zoom button {
+    padding: 6px;
+  }
+  .zoom button:nth-child(2) {
+    width: 42px;
+  }
+  .zoom button:last-child {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .legend {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .page footer {
+    justify-content: center;
+    font-size: 11px;
+    min-height: 36px;
+  }
+  .page footer span:first-child {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .page header,
+  .tools {
+    gap: 6px;
+    padding-inline: 7px;
+  }
+  .page .play svg,
+  .tools label svg {
+    display: none;
+  }
+  .details > div {
+    padding: 14px;
+  }
+  .field {
+    font-size: 12px;
+  }
+}
+@media (max-height: 480px) {
+  .page footer {
+    display: none;
+  }
+  .page header {
+    height: 50px;
+  }
+  .tools {
+    min-height: 44px;
+    padding-block: 3px;
+  }
+}
+
+.page footer .hint {
+  display: none;
+}
+@media (max-width: 690px) {
+  .page footer .hint {
+    display: flex;
+  }
+}

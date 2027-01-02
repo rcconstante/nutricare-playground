@@ -813,3 +813,34 @@ dialog::backdrop {
     display: none;
   }
 }
+
+.modes .dbLink {
+  text-decoration: none;
+  color: var(--accent);
+}
+@media (max-width: 1090px) {
+  .dbLink span {
+    display: none;
+  }
+}
+@media (max-width: 875px) {
+  .modes span {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .modes .dbLink {
+    padding-inline: 6px;
+    min-height: 31px;
+  }
+}
+@media (max-width: 385px) {
+  .modes .dbLink,
+  .modes button {
+    padding-inline: 3px;
+  }
+  header {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+}

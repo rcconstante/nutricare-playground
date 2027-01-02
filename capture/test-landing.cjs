@@ -17,7 +17,7 @@ async function main() {
       const name = decodeURIComponent(url.pathname);
       if (url.host !== 'nutricare.test' || name.includes('..'))
         return route.abort();
-      const file = ['/', '/playground', '/terms'].includes(name)
+      const file = ['/', '/playground', '/terms', '/database'].includes(name)
         ? '.next/server/app/' +
           (name === '/' ? 'index' : name.slice(1)) +
           '.html'
@@ -93,6 +93,7 @@ async function main() {
     assert.equal(new URL(page.url()).hash, '#section-' + terms.sections.length);
     await page.getByRole('link', { name: 'Back to home' }).click();
     await download.waitFor();
+    await require('./check-database.cjs')(page);
     assert.deepEqual(errors, []);
     console.log(
       'Landing page passed at 4 widths. Role previews, install guide, download and gallery navigation passed.',

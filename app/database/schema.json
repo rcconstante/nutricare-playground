@@ -1,0 +1,293 @@
+{
+  "accounts": [
+    {
+      "name": "id",
+      "type": "uuid",
+      "required": true,
+      "pk": true,
+      "reference": "auth.users.id"
+    },
+    {
+      "name": "staff",
+      "type": "bool",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "full_name",
+      "type": "text",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "phone",
+      "type": "text",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "photo",
+      "type": "text",
+      "required": false,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "accepted_at",
+      "type": "timestamptz",
+      "required": false,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "seen",
+      "type": "jsonb",
+      "required": true,
+      "pk": false,
+      "reference": null
+    }
+  ],
+  "children": [
+    {
+      "name": "id",
+      "type": "text",
+      "required": true,
+      "pk": true,
+      "reference": null
+    },
+    {
+      "name": "doc",
+      "type": "jsonb",
+      "required": true,
+      "pk": false,
+      "reference": null
+    }
+  ],
+  "events": [
+    {
+      "name": "actor",
+      "type": "uuid",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "action",
+      "type": "text",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "target",
+      "type": "text",
+      "required": false,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "at",
+      "type": "timestamptz",
+      "required": false,
+      "pk": false,
+      "reference": null
+    }
+  ],
+  "gifts": [
+    {
+      "name": "id",
+      "type": "text",
+      "required": true,
+      "pk": true,
+      "reference": null
+    },
+    {
+      "name": "donor",
+      "type": "uuid",
+      "required": true,
+      "pk": false,
+      "reference": "nc.accounts.id"
+    },
+    {
+      "name": "request",
+      "type": "text",
+      "required": true,
+      "pk": false,
+      "reference": "nc.requests.id"
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "quantity",
+      "type": "int4",
+      "required": false,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "centavos",
+      "type": "int8",
+      "required": false,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "method",
+      "type": "text",
+      "required": false,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "proof",
+      "type": "text",
+      "required": false,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "revision",
+      "type": "int4",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "state",
+      "type": "text",
+      "required": true,
+      "pk": false,
+      "reference": null
+    }
+  ],
+  "messages": [
+    {
+      "name": "id",
+      "type": "int8",
+      "required": true,
+      "pk": true,
+      "reference": null
+    },
+    {
+      "name": "donor",
+      "type": "uuid",
+      "required": true,
+      "pk": false,
+      "reference": "nc.accounts.id"
+    },
+    {
+      "name": "sender",
+      "type": "uuid",
+      "required": true,
+      "pk": false,
+      "reference": "nc.accounts.id"
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "sent",
+      "type": "timestamptz",
+      "required": true,
+      "pk": false,
+      "reference": null
+    }
+  ],
+  "posts": [
+    {
+      "name": "id",
+      "type": "text",
+      "required": true,
+      "pk": true,
+      "reference": null
+    },
+    {
+      "name": "doc",
+      "type": "jsonb",
+      "required": true,
+      "pk": false,
+      "reference": null
+    }
+  ],
+  "reads": [
+    {
+      "name": "viewer",
+      "type": "uuid",
+      "required": true,
+      "pk": true,
+      "reference": "nc.accounts.id"
+    },
+    {
+      "name": "donor",
+      "type": "uuid",
+      "required": true,
+      "pk": true,
+      "reference": "nc.accounts.id"
+    },
+    {
+      "name": "last_id",
+      "type": "int8",
+      "required": true,
+      "pk": false,
+      "reference": null
+    }
+  ],
+  "requests": [
+    {
+      "name": "id",
+      "type": "text",
+      "required": true,
+      "pk": true,
+      "reference": null
+    },
+    {
+      "name": "doc",
+      "type": "jsonb",
+      "required": true,
+      "pk": false,
+      "reference": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamptz",
+      "required": false,
+      "pk": false,
+      "reference": null
+    }
+  ],
+  "wallets": [
+    {
+      "name": "id",
+      "type": "text",
+      "required": true,
+      "pk": true,
+      "reference": null
+    },
+    {
+      "name": "doc",
+      "type": "jsonb",
+      "required": true,
+      "pk": false,
+      "reference": null
+    }
+  ]
+}

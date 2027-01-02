@@ -14,6 +14,7 @@ import {
   Check,
   Workflow,
   LayoutGrid,
+  Database,
   ArrowUpRight,
 } from 'lucide-react';
 import Canvas from './Canvas';
@@ -293,6 +294,17 @@ export default function Board({ home }: { home?: string }) {
             <LayoutGrid />
             <span>All screens ({frames.length})</span>
           </button>
+          {home && (
+            <a
+              className="dbLink"
+              href="/database"
+              aria-label="Database diagram"
+              title="Database diagram"
+            >
+              <Database />
+              <span>Database</span>
+            </a>
+          )}
         </div>
       </header>
       <div className="bar">

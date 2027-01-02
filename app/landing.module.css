@@ -368,3 +368,33 @@
 .landing .terms:hover {
   text-decoration: underline;
 }
+
+.bar .database {
+  margin-left: auto;
+  margin-right: 24px;
+  font-size: 14px;
+  min-height: 44px;
+  color: #174da6;
+}
+.bar .database:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 560px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 14px;
+  }
+  .bar .database {
+    order: 3;
+    margin: 4px 0 0;
+    width: 100%;
+    border-block: 1px solid #dce6f3;
+    font-size: 13px;
+    border-radius: 0;
+  }
+  .hero {
+    padding-top: 27px;
+  }
+}
