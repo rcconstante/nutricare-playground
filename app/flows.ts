@@ -111,6 +111,7 @@ export const flows = [
     [
       ['priority', 'overview', 'View all'],
       ['staff-alerts', 'overview', 'Bell'],
+      ['fresh', 'overview', 'No activity'],
     ],
   ),
   flow(

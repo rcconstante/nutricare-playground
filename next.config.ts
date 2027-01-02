@@ -5,7 +5,7 @@ const config: NextConfig = {
   async headers() {
     return [
       {
-        source: '/terms.json',
+        source: '/:policy(terms|privacy).json',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },

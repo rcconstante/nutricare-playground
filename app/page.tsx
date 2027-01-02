@@ -84,9 +84,14 @@ export default function Landing() {
           <p className={styles.warning}>
             For testing only. Use fictional records and sample receipts.
           </p>
-          <a className={styles.terms} href="/terms">
-            Terms and Conditions <ArrowUpRight size={15} />
-          </a>
+          <nav aria-label="Policies" className={styles.policies}>
+            <a className={styles.terms} href="/terms">
+              Terms and Conditions <ArrowUpRight size={15} />
+            </a>
+            <a className={styles.terms} href="/privacy">
+              Privacy Policy <ArrowUpRight size={15} />
+            </a>
+          </nav>
         </div>
         <div className={styles.preview}>
           <div className={styles.device}>

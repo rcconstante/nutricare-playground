@@ -149,6 +149,12 @@ export function Fixture() {
       data.setSupplies((old) =>
         old.map((r, i) => (i ? r : { ...r, status: 'Closed' })),
       );
+    if (query.has('fresh')) {
+      data.setRows([]);
+      data.setChildren([]);
+      data.setSupplies([]);
+      data.chats.forEach((t) => data.chat(true).read(t.id));
+    }
     if (query.has('blank')) data.setRows([]);
     if (query.has('conversation'))
       data

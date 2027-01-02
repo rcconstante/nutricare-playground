@@ -257,6 +257,7 @@ module.exports = async ({ open, page, dir }) => {
   await shot('about', 'About us', donor + 'screen=About');
   section(S, 'Overview & donors');
   await shot('overview', 'Overview', overview);
+  await shot('fresh', 'Empty overview', overview + '&fresh');
   await shot('priority', 'All priority updates', overview, 'View all');
   await shot('staff-alerts', 'Notifications', overview, 'Notifications,');
   await shot('donors', 'Donor directory', overview, 'Donors');
@@ -290,7 +291,7 @@ module.exports = async ({ open, page, dir }) => {
   await shot('delete-post', 'Delete confirmation', overview, posts, 'Delete');
   section(S, 'Child health');
   await shot('health', 'Health records', health);
-  await shot('child', 'Add child', health, '+ Add child');
+  await shot('child', 'Add child', health, 'Add child');
   await shot('edit-child', 'Edit child profile', health, 'Edit profile');
   await shot('daily', 'Daily record', health, '+ Daily record');
   await shot('visit', 'Medical check-up', health, 'Check-up');

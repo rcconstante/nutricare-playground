@@ -18,7 +18,9 @@ Keep the NutriCare Expo project in ../nutricare. Use Node 24, npm ci, then insta
 
 capture/render.cjs bundles the current mobile screens with React Native Web. capture/native.jsx supplies a phone-sized navigation shell and local service adapters. capture/flows.cjs opens each screen and its relevant forms, records scroll positions and writes app/screens.json and public/screens. The capture pass normalizes broken apostrophes and separators in displayed copy. Receipt, profile, wallet, conversation and health data are fictional. UI rendered by the operating system, including the keyboard, image picker and crop tool, is outside this gallery. Native alerts and the navigation shell are approximations. No API, Supabase credentials, or payment integration are required.
 
-## Updating the Terms and Conditions
+## Updating the Privacy Policy and Terms and Conditions
+
+Edit [public/privacy.json](public/privacy.json) to update /privacy and the app from 1.0.4. The summary array supplies the onboarding paragraphs. Keep the updated date, contact email and sections with heading and body. Preserve the /privacy.json address. Check the retry flow if the device loses connectivity during onboarding.
 
 Edit [public/terms.json](public/terms.json), including the revision date. Keep plain text fields for updated, contact and the list of sections with heading and body. The website at /terms and the app from 1.0.3 use the same source. Preserve the /terms.json URL on the production domain. Deploying the website updates the next time someone opens the popup. No APK build is needed for text edits.
 

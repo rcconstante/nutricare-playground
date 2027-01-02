@@ -114,6 +114,7 @@ async function run() {
     await require('./check-announcements.cjs')({ page, open });
     if (!process.env.ANNOUNCEMENTS_ONLY) {
       await require('./check-settings.cjs')({ page, open });
+      await require('./check-care.cjs')({ page, open });
       await require('./check-terms.cjs')({ page, open });
       await require('./flows.cjs')({ page, open, dir });
     }

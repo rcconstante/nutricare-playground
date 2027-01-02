@@ -141,10 +141,11 @@ async function test() {
     assert.equal(await p.locator('.gallery img').count(), screens.length);
     await p.locator('input').fill('Privacy policy');
     await p.locator('.gallery section div button').first().click();
-    for (let i = 1; i < 5; i++) await p.keyboard.press('ArrowDown');
+    const pages = screens.find((s) => s.id === 'privacy').pages;
+    for (let i = 1; i < pages; i++) await p.keyboard.press('ArrowDown');
     assert.equal(
       await p.locator('dialog img').getAttribute('alt'),
-      'Privacy policy screenshot 5',
+      'Privacy policy screenshot ' + pages,
     );
     await p.keyboard.press('Escape');
     for (const id of [

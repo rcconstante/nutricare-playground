@@ -17,7 +17,13 @@ async function main() {
       const name = decodeURIComponent(url.pathname);
       if (url.host !== 'nutricare.test' || name.includes('..'))
         return route.abort();
-      const file = ['/', '/playground', '/terms', '/database'].includes(name)
+      const file = [
+        '/',
+        '/playground',
+        '/terms',
+        '/privacy',
+        '/database',
+      ].includes(name)
         ? '.next/server/app/' +
           (name === '/' ? 'index' : name.slice(1)) +
           '.html'
@@ -71,6 +77,11 @@ async function main() {
     assert.equal(new URL(page.url()).pathname, '/playground');
     await page.getByRole('link', { name: 'NutriCare home' }).click();
     await download.waitFor();
+    await page.getByRole('link', { name: 'Privacy Policy' }).click();
+    await page.getByRole('heading', { name: 'Privacy Policy' }).waitFor();
+    for (const section of require('../public/privacy.json').sections)
+      await page.getByText(section.body, { exact: true }).waitFor();
+    await page.getByRole('link', { name: 'Back to home' }).click();
     const terms = require('../public/terms.json');
     await page.getByRole('link', { name: 'Terms and Conditions' }).click();
     await page.getByRole('heading', { name: 'Terms and Conditions' }).waitFor();

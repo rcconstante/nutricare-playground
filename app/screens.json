@@ -62,7 +62,7 @@
       {
         "id": "privacy",
         "title": "Privacy policy",
-        "pages": 5
+        "pages": 6
       },
       {
         "id": "terms",
@@ -258,6 +258,11 @@
         "id": "overview",
         "title": "Overview",
         "pages": 2
+      },
+      {
+        "id": "fresh",
+        "title": "Empty overview",
+        "pages": 1
       },
       {
         "id": "priority",
