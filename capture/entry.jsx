@@ -103,6 +103,7 @@ export function Fixture() {
           createdAt: Date.now(),
           centavos: 100000,
           method: 'GCash',
+          recipient: { name: 'Example Foundation', number: '09000000000' },
           proofUri: window.proof,
           state: 'Pending',
         },

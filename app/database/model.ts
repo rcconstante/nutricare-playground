@@ -102,7 +102,7 @@ export const tables: Table[] = [
     22,
     BookHeart,
     teal,
-    'Each submission connects a donor to a request. Item donations use quantity. Monetary donations use centavos, a method and proof for manual review.',
+    'Each submission connects a donor to a request. Item donations use quantity. Monetary donations record centavos, payment method and optional proof. New GCash and Maya pledges keep the receiving account as it was at submission.',
   ),
   table(
     'requests',

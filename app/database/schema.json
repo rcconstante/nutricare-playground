@@ -173,6 +173,13 @@
       "required": true,
       "pk": false,
       "reference": null
+    },
+    {
+      "name": "recipient",
+      "type": "jsonb",
+      "required": false,
+      "pk": false,
+      "reference": null
     }
   ],
   "messages": [

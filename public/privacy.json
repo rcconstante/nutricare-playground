@@ -1,5 +1,5 @@
 {
-  "updated": "31 December 2026",
+  "updated": "2 January 2027",
   "contact": "nutricare@support.com",
   "summary": [
     "NutriCare uses your name, email address and mobile number to manage your account and coordinate donations.",
@@ -41,7 +41,7 @@
     },
     {
       "heading": "Retention and safeguards",
-      "body": "Donors can view staff-configured GCash and Maya recipient details. Connected records and uploads persist after sign-out. Replacing or removing an image changes the displayed record and does not automatically erase old files or backups. Ask the Home about retention, access and deletion. Preview records reset when the app restarts except for locally saved wallet settings. A file in your photo library, device cache, backups or keyboard history may remain after logout. Protect your device and remove sensitive copies separately. Email you send to support is outside the app and is not erased by logging out. Ask support about retaining or deleting your correspondence."
+      "body": "Donors can view staff-configured GCash and Maya recipient details. Connected records and uploads persist after sign-out. New GCash and Maya pledges retain the recipient name and number for verification. When you use the donor app, it periodically removes your unattached uploads older than 24 hours. Files may remain longer while you are offline. Attached files and backups are not removed by this process. Ask the Home about retention, access and deletion. Preview records reset when the app restarts except for locally saved wallet settings. A file in your photo library, device cache, backups or keyboard history may remain after logout. Protect your device and remove sensitive copies separately. Email you send to support is outside the app and is not erased by logging out. Ask support about retaining or deleting your correspondence."
     },
     {
       "heading": "Your rights",

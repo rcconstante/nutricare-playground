@@ -16,7 +16,12 @@ async function generate() {
       create function auth.uid() returns uuid language sql as $$select null::uuid$$;
       create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,raw_user_meta_data jsonb);
       create table storage.buckets(id text,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
-      create table storage.objects(bucket_id text,name text);
+      create table storage.objects(bucket_id text,name text,created_at timestamptz default now());
+      create schema realtime;
+      create table realtime.messages(extension text);
+      create function realtime.topic() returns text language sql as $$ select current_setting('test.topic',true) $$;
+      create table realtime.sent(payload jsonb,event text,topic text,private boolean);
+      create function realtime.send(jsonb,text,text,boolean) returns void language sql as $$ insert into realtime.sent values($1,$2,$3,$4) $$;
     `);
     const dir = path.join(root, 'supabase/migrations');
     for (const file of fs
