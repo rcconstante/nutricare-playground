@@ -25,6 +25,7 @@ export default {
       : JSON.stringify({ name: 'Example Foundation', number: '09000000000' }),
 };
 const navigation = {
+  replace: (name, params) => navigation.navigate(name, params),
   navigate: (name, params) => {
     window.lastNavigation = { name, params };
   },

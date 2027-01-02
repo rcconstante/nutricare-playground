@@ -141,13 +141,6 @@ module.exports = async ({ open, page, dir }) => {
     'Verify email',
   );
   section(A, 'Access & policies');
-  await shot('staff-login', 'Staff sign-in', 'screen=Login', 'SMC staff');
-  await shot(
-    'donor-login',
-    'Donor sign-in',
-    'screen=Login',
-    'Registered donor',
-  );
   await shot('invalid-login', 'Sign-in errors', 'screen=Login', 'Log In');
   await shot(
     'invalid-registration',

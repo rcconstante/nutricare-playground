@@ -35,16 +35,6 @@
     "title": "Access & policies",
     "screens": [
       {
-        "id": "staff-login",
-        "title": "Staff sign-in",
-        "pages": 1
-      },
-      {
-        "id": "donor-login",
-        "title": "Donor sign-in",
-        "pages": 1
-      },
-      {
         "id": "invalid-login",
         "title": "Sign-in errors",
         "pages": 1

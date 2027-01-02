@@ -29,8 +29,6 @@ export const flows = [
       ['privacy', 'consent', 'Read policy'],
     ],
     [
-      ['donor-login', 'login', 'Donor'],
-      ['staff-login', 'login', 'Staff'],
       ['invalid-login', 'login', 'Invalid input'],
       ['recover', 'login', 'Forgot password'],
     ],
@@ -39,7 +37,7 @@ export const flows = [
     'Registered donor',
     'Home & supplies',
     [
-      ['home', 'donor-login', 'Log in'],
+      ['home', 'login', 'Donor account'],
       ['needs', 'home', 'Requests'],
       ['quantity', 'needs', 'Give supplies'],
       ['review', 'quantity', 'Continue'],
@@ -104,7 +102,7 @@ export const flows = [
     'SMC staff',
     'Overview & donors',
     [
-      ['overview', 'staff-login', 'Log in'],
+      ['overview', 'login', 'Staff account'],
       ['donors', 'overview', 'Donors'],
       ['donor-card', 'donors', 'Select donor'],
     ],
